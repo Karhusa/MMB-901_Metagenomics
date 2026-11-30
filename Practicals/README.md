@@ -832,7 +832,7 @@ cd 08_RECIPIENTS
 
 ### Fetch recipient data
 
-We will download all the data from three recipients. Two from the FMT and one from the placebo group.  
+We will use the data from three recipients. Two from the FMT and one from the placebo group.  
 The subject identifiers for these are:
 
 ```bash
@@ -841,22 +841,7 @@ TF29
 TF45
 ```
 
-Find all accession numbers for these subjects from SRA and write them down.  
-You should have 15 read accessions to download.  
-
-Put the recipient data inside a `Data` folder in the `08_RECIPIENTS` folder. Make sure you store them as compressed files (`.gz`). And it might be a good idea to make an array batch job for this task.  
-
-```bash
-mkdir Data
-```
-
-Make an array job that downloads the read files for each accession with `fasterq-dump` and also compresses them with `pigz`. Use the metaphlan script as an example and the same commands we used to download the donor metagenomes.  
-
-```bash
-sbatch src/YOUR_ARRAY_SCRIPT.sh
-```
-
-And if there were errors or problems with the download, you can copy the files from the course data folder (`/scratch/project_2022405/GutBugsData/Rawdata`).
+Copy (cp) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory. 
 
 ### Mapping of recipient reads to donor assemblies
 

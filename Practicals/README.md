@@ -580,7 +580,6 @@ gtdbtk classify_wf \
     --genome_dir HQ_BINS \
     --out_dir HQ_BINS/gtdbtk \
     --extension fa \
-    --skip_ani_screen \
     --cpus $SLURM_CPUS_PER_TASK \
     --pplacer_cpus 1 \
     --scratch_dir $TMPDIR \

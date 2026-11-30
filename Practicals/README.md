@@ -533,7 +533,7 @@ export PATH="/projappl/project_2022405/das_tool-1.1.7/bin:$PATH"
 
 # Output directory
 OUTDIR="/scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16"
-CONTIGS="/scratch/project_2022405/$USER/MMB-901_Metagenomics/02_ASSEMBLY/DF16/contigs.fasta"
+CONTIGS="/scratch/project_2022405/$USER/MMB-901_Metagenomics/02_ASSEMBLY/filtered_contigs.fasta"
 
 # Run DAS Tool
 DAS_Tool \

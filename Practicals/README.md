@@ -508,7 +508,19 @@ Direct the output to a new directory /scratch/project_2022405/$USER/MMB-901_Meta
 module load bio-apps/v202603
 export PATH="/projappl/project_2022405/das_tool-1.1.7/bin:$PATH"
 
-gunzip /path/to/your/semibin/bins/* 
+gunzip /path/to/your/semibin/bins/*
+
+
+ Create contig-to-bin tables
+Fasta_to_Contig2Bin.sh \
+    -i "/path/to/your/SemiBin2" \
+    -e fa \
+    > "$OUTDIR/SemiBin2_contigs2bin.tsv"
+
+Fasta_to_Contig2Bin.sh \
+    -i "/path/to/your/metabat" \
+    -e fa \
+    > "$OUTDIR/MetaBAT2_contigs2bin.tsv"
 ```
 
 

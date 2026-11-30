@@ -509,11 +509,11 @@ module load bio-apps/v202603
 export PATH="/projappl/project_2022405/das_tool-1.1.7/bin:$PATH"
 
 # Convert SemiBin2 bins (.fa.gz)
-mkdir -p "$TMPDIR/SemiBin2"
+mkdir -p SemiBin2
 
 for f in "$SEMIBIN"/*.fa.gz; do
     [[ -e "$f" ]] || continue
-    gunzip -c "$f" > "$TMPDIR/SemiBin2/$(basename "${f%.gz}")"
+    gunzip -c "$f" > "/SemiBin2/$(basename "${f%.gz}")"
 done
 ```
 

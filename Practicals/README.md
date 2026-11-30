@@ -905,7 +905,7 @@ inStrain has been installed for you in projappl.
 
 Check the [tutorial](https://instrain.readthedocs.io/en/latest/tutorial.html) and create an inStrain profile command using the scaffold file contig2bin.tsv file you generated containing only the HQ bins.
 
-Modify the script below to include the correct BAM files for each recipient and donor mapping using your accession_list.txt -file, and the filtered assembly contigs. This can be done in an array script with 50 GB of memory, 5 h of time, and 6 CPUs.
+Modify the script below to include the correct BAM files for each recipient and donor mapping using your accession_list.txt -file, and the filtered assembly contigs. This can be done in an array script with 40 GB of memory, 2 h of time, and 6 CPUs.
 
 ```bash
 export PATH="/projappl/project_2022405/instrain-v1.12.0/bin:$PATH"

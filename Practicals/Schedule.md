@@ -48,14 +48,14 @@
 | --- | --- | -- |
 | 10-12 | Strain engraftment | [Instructions](README.md#Strain-engraftment-with-inStrain) |
 | 12-13 | Lunch break | :plate_with_cutlery: |
-| 13-16 | Strain engraftment / Viral metagenomics | XXX |
+| 13-16 | Strain engraftment continued | [Instructions](README.md#Strain-engraftment-with-inStrain)|
 
 ### Friday
 
 | Time | Description | Link |
 | --- | --- | -- |
 | 10-11 | Viral metagenomics intro | XXX |
-| 11-12 | Viral metagenomics / Strain engraftment cont'd | XXX |
+| 11-12 | Viral metagenomics | XXX |
 | 12-13 | Lunch break | :plate_with_cutlery: |
 | 13-15 | Viral metagenomics | [Instructions](README.md#viral-metagenomics) |
 | 15-16 | Self-assesment | In Moodle |

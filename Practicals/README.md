@@ -495,13 +495,10 @@ awk 'NR>1 {print $1"\tSemiBin2_"$2}' 05_BINNING/SemiBin2/contig_bins.tsv > 05_BI
 ## DASTool
 
 [DASTool](https://github.com/cmks/DAS_Tool) is an automated method that integrates the results of binning algorithms to calculate an optimized, non-redundant set of bins.
+Familiarize yourself with the GitHub pages of DASTool and prepare a bash script to modify the input using the Fasta_to_Contigs2Bin.sh helper script. 
 
-Familiarize yourself with the GitHub pages of DASTool and prepare a bash script to modify the input using the Fasta_to_Contigs2Bin.sh helper script. For the SemiBin2 contigs, you will need to gunzip them first. 
-
-Use the code below to save the uncompressed files in $TMPDIR.
-
-Remember to use the $TMPDIR/SemiBin2 as input for your Fasta_to_Contigs2Bin.sh helper script. Use the interactive node with 5GB memory, 8 CPUs, and 1 h time.
-Direct the output to a new directory /scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16.
+For the SemiBin2 contigs, you will need to gunzip them first. Use the code below to uncompress the Semibin files and run the DASTool script Fasta_toContig2Bin.sh. 
+Remember to use uncompressed Semibin files as input for your Fasta_to_Contigs2Bin.sh helper script.
 
 ```bash
 # Load DAS Tool
@@ -511,7 +508,7 @@ export PATH="/projappl/project_2022405/das_tool-1.1.7/bin:$PATH"
 gunzip /path/to/your/semibin/bins/*
 
 
- Create contig-to-bin tables
+# Create contig-to-bin tables
 Fasta_to_Contig2Bin.sh \
     -i "/path/to/your/SemiBin2" \
     -e fa \
@@ -522,9 +519,11 @@ Fasta_to_Contig2Bin.sh \
     -e fa \
     > "/pathtoyourmetabat/MetaBAT2_contigs2bin.tsv"
 ```
+ Use the interactive node with 5GB memory, 8 CPUs, and 1 h time.
+Direct the output to a new directory /scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16.
 
 
-Once the files are prepared, we will run DASTool with the options --write_bin_evals to write evaluations of input bin sets and --write_bins to export bins as fasta files. Use the same interactive session to run DASTool.
+Once the files are prepared, we will run DASTool with the options ´--write_bin_evals´ to write evaluations of input bin sets and ´--write_bins´ to export bins as fasta files. Use the same interactive session to run DASTool.
 
 ```bash
 # Load DAS Tool

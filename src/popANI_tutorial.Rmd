@@ -13,12 +13,14 @@ Files used:
 ## Load packages and data
 
 First load the `tidyverse` package and read in the metadata and compare files.  
+Make sure the paths are correct. We will run this from the course main folder, so we change the working directory first with `setwd()`. 
 
 ```{r setup}
 library(tidyverse)
+setwd("PATH_TO_COURSE_FOLDER")  # change to your course folder
 
-meta <- read_tsv("metadata.txt", show_col_types = FALSE)
-cmp  <- read_tsv("bin.261-compare_genomeWide_compare.tsv", show_col_types = FALSE)
+meta <- read_tsv("doc/metadata.txt", show_col_types = FALSE)
+cmp  <- read_tsv("bin.261-compare_genomeWide_compare.tsv", show_col_types = FALSE) # add the correct path and filename. 
 ```
 
 ## Clean up

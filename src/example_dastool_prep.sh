@@ -21,7 +21,7 @@ SEMIBIN="/scratch/project_2022405/$USER/MMB-901_Metagenomics/05_BINNING/SemiBin2
 METABAT="/scratch/project_2022405/$USER/MMB-901_Metagenomics/05_BINNING/METABAT"
 
 # Output directory
-OUTDIR="/scratch/project_2022405/parnanen/MMB-901_Metagenomics/06_DASTOOL/DF16"
+OUTDIR="/scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16"
 
 mkdir -p "$OUTDIR"
 

@@ -515,12 +515,12 @@ gunzip /path/to/your/semibin/bins/*
 Fasta_to_Contig2Bin.sh \
     -i "/path/to/your/SemiBin2" \
     -e fa \
-    > "$OUTDIR/SemiBin2_contigs2bin.tsv"
+    > "/pathtoyoursemibin/SemiBin2_contigs2bin.tsv"
 
 Fasta_to_Contig2Bin.sh \
     -i "/path/to/your/metabat" \
     -e fa \
-    > "$OUTDIR/MetaBAT2_contigs2bin.tsv"
+    > "/pathtoyourmetabat/MetaBAT2_contigs2bin.tsv"
 ```
 
 

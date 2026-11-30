@@ -8,7 +8,7 @@
 5. [Learning outcomes](#learning-outcomes)
 6. [Organizers and teachers](#organizers-and-teachers)
 
-![course workflo](/img/MMB-901_wf.png " Course workflow")
+![course workflo](/img/mmb-901-course-2026%20(6).png " Course workflow")
 
 ## General introduction
 

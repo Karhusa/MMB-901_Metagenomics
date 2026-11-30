@@ -1,0 +1,83 @@
+---
+title: "Donor vs FMT and donor vs placebo: popANI"
+output: html_document
+---
+
+This tutorial shows how to plot how similar a donor's genome is to recipient
+samples, using an inStrain `compare` output. Each point is one donor-recipient pair.
+
+Files used:
+- `*_genomeWide_compare.tsv` — inStrain genome wide comparison output from `inStrain compare`. Can be single genome or all genomes.  
+- `metadata.txt` — metadata for the samples.
+
+## Load packages and data
+
+First load the `tidyverse` package and read in the metadata and compare files.  
+
+```{r setup}
+library(tidyverse)
+
+meta <- read_tsv("metadata.txt", show_col_types = FALSE)
+cmp  <- read_tsv("bin.261-compare_genomeWide_compare.tsv", show_col_types = FALSE)
+```
+
+## Clean up
+
+Sample names in the compare file end with `.sorted.bam`, but metadata names do not.
+So we strip the suffix and also classify each sample as donor or recipient (both FMT and placebo).  
+
+```{r clean}
+cmp <- cmp |>
+  mutate(name1 = str_remove(name1, "\\.sorted\\.bam$"),
+         name2 = str_remove(name2, "\\.sorted\\.bam$"))
+
+meta <- meta |>
+  mutate(run = str_remove(run, "\\.sorted\\.bam$"),
+         type = if_else(participant_type == "donor", "donor", "recipient"))
+
+```
+
+## Keep donor-recipient pairs
+
+Then we do some data wrangling before plotting. 
+Each row is a pair of samples. We keep only pairs where one sample is a donor and the other a recipient. The treatment group comes from the recipient side.
+To drop pairs with very little shared coverage, add another `filter(percent_compared >= 0.5)` to the `dr` step. 
+
+```{r pairs}
+type    <- setNames(meta$type, meta$run)
+tgroup  <- setNames(meta$treatment_group, meta$run)
+time    <- setNames(meta$timepoint, meta$run)
+
+dr <- cmp |>
+  mutate(type1 = type[name1], type2 = type[name2]) |>
+  filter(type1 != type2) |>
+  mutate(group = if_else(type1 == "recipient", tgroup[name1], tgroup[name2]),
+         timepoint = if_else(type1 == "recipient", time[name1], time[name2]),
+         popANI_pct = popANI * 100) |>
+  filter(group %in% c("placebo", "FMT")) |>
+  mutate(group = factor(group, c("placebo", "FMT"), c("Donor vs placebo", "Donor vs FMT")),
+        timepoint = factor(timepoint, c("baseline", "week 6", "week 12", "week 26", "year 4")))
+```
+
+## Plot
+
+Then the data has been cleaned up and wrangled, and is ready for visualising using ggplot2 package. 
+`facet_wrap(~ genome)` makes one panel per genome. With a single-genome e.g. `bin.261` file you get one panel.
+Replace the comparison file with the genome wide comparison for all genomes and the same code facets across all genomes.
+
+```{r plot, fig.width = 5, fig.height = 4.5}}
+dr |>
+  ggplot(aes(group, popANI * 100)) +
+    geom_boxplot(outlier.shape = NA) +
+    geom_jitter(aes(colour = timepoint), width = 0.35, height = 0, alpha = 0.7) +
+    scale_colour_viridis_d(name = NULL) +
+    facet_wrap(~ genome) +
+    labs(x = NULL, y = "popANI (%)") +
+    theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major.x = element_blank())
+```
+
+## Notes
+
+The script has beeen developed using OpenCode with inkling-2-mini model. 

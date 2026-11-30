@@ -508,15 +508,7 @@ Direct the output to a new directory /scratch/project_2022405/$USER/MMB-901_Meta
 module load bio-apps/v202603
 export PATH="/projappl/project_2022405/das_tool-1.1.7/bin:$PATH"
 
-SEMIBIN="/scratch/project_2022405/$USER/MMB-901_Metagenomics/05_BINNING/SemiBin2/output_bins"
-
-# Convert SemiBin2 bins (.fa.gz)
-mkdir -p SemiBin2
-
-for f in "$SEMIBIN"/*.fa.gz; do
-    [[ -e "$f" ]] || continue
-    gunzip -c "$f" > "/SemiBin2/$(basename "${f%.gz}")"
-done
+gunzip /path/to/your/semibin/bins/* 
 ```
 
 

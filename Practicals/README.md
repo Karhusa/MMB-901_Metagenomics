@@ -594,6 +594,7 @@ __Research question:__ which donor prophages carry putative anti-phage system ge
 In this exercise you will predict prophages in donor MAGs, annotate their genes, and shortlist candidates. Keep in mind that annotation is incomplete, so absence means little, and that presence is a hypothesis about host fitness rather than evidence.
 
 Make a directory for all virus analyses in your own directory:
+
 ```bash
 mkdir 07_PHAGES
 ```
@@ -663,12 +664,13 @@ genomad end-to-end \
     "$OUTDIR" \
     "$DB"
 ```
+
 Check the used options (and others) by `genomad -h` and `genomad end-to-end -h`. (Run `export PATH="/projappl/project_2022405/genomad-1.13.0/bin:$PATH"` before running the command)
 
 * What does end-to-end mode do?
 * What kind of information can you expect as an output?
 
-#### geNomad output 
+#### geNomad output
 
 Explore the output. Have a look at the log files first:
 
@@ -678,18 +680,21 @@ Explore the output. Have a look at the log files first:
 You can look at output with:
 
 ```bash
-less -S file.tsv 	#-S disables line wrapping
+less -S file.tsv  #-S disables line wrapping
 ```
+
 Press `q` to quit
 
 OR with `nano`.
 
 Count predictions in *virus_summary.tsv output:
+
 ```bash
 tail -n +2 file.tsv | wc -l
 ```
 
 Find summary table, where viral contigs are listed:
+
 * What viral taxa were predicted?
 * What length do viral contigs have?
 * Are there proviruses predicted?
@@ -744,6 +749,7 @@ Explore the output, especially the summary file quality._summary.tsv:
 * How many proviruses are predicted? Are those contigs that were flagged as proviruses by geNomad now also flagged as proviruses by CheckV? Any new proviruses compared to geNomad predictions?*
 
 You can count proviral contigs from the `provirus.fna` created by CheckV:
+
 ```bash
 grep -c "^>" path-to/proviruses.fna
 ```
@@ -767,18 +773,16 @@ END {
 * Any warnings?
 
 In a real project, __CheckV output is typically used for filtering__ some predictions out. Generally, high- (>90% completeness) and medium-confidence (50-90% completeness) estimates are quite accurate. Common thresholds for metagenomic viral contigs include:
+
 * at least 1 virus gene identified by CheckV;
 * host to virus gene count ratio no more than 1:1;
 * length minimum of 5 kbp or 10 kbp, unless a genome is >=50% complete (but not shorter than 1 kbp anyway).
 
-
 In this course, we won't filter any viral contigs to keep things simple enough.
-
 
 ### DefenseFinder
 
 Now we can screen proviral sequences for anti-phage system genes using [DefenseFinder](https://github.com/mdmparis/defense-finder). 
-
 
 Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export `PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.
 
@@ -791,7 +795,6 @@ defense-finder run -o 07_PHAGES/DEFENSE_FINDER path-to/CHECKV/proviruses.fna
 #### DefenseFinder output
 
 Explore the `proviruses_defense_finder_genes.tsv` file.
-
 
 * What type of anti-phage system genes did you find? You can look for their definitions in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/).
 
@@ -811,11 +814,10 @@ Print out the (unique) contig names with hits:
 ```bash
 tail -n +2 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv | cut -f1 | sort -u
 ```
+
 Trace back their taxonomy from the GTDB-Tk output.
 
-
 `-->` When you later determine which strains engrafted, compare the lists and ask whether prophage-encoded genes could have contributed.
-
 
 ## Strain engraftment with inStrain
 
@@ -840,18 +842,20 @@ TF29
 TF45
 ```
 
-Copy (cp) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory. 
+Copy (cp) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  
 
 ### Mapping of recipient reads to donor assemblies
 
-We will use the donor assembly as the reference for mapping the recipient reads. We can use the same Bowtie index we created for the donor reads in the binning step, located in /scratch/project_2022405/$USER/MMB-901_Metagenomics/04_MAPPING/.
+We will use the donor assembly as the reference for mapping the recipient reads. We can use the same Bowtie index we created for the donor reads in the binning step, located in `/scratch/project_2022405/$USER/MMB-901_Metagenomics/04_MAPPING/`.  
 
 To map the recipient reads to the donor assembly, we will use a modified version of the mapping script we used for the donor reads. For this you will need to a file with all the recipient accessions, similar to the one we made for the donor.  
 
-Create the files and put them in the `07_RECIPIENTS` folder. Then modify the mapping script to read the recipient accessions and map them to the donor assembly.
+Create the files and put them in the `08_RECIPIENTS` folder. Then modify the mapping script to read the recipient accessions and map them to the donor assembly.
 After that, you can submit the job(s) and wait for them to finish.
 
 ### inStrain
+
+#### inStrain  profile
 
 [inStrain](https://instrain.readthedocs.io/en/latest/index.html) is a tool that uses a reference set of genomes or our assemblies and Bowtie2 mapping results to identify unique strains in a sample. The previous mapping results of the recipients against the donor assemblies will be used to identify possible identical strains in the participants.
 
@@ -864,7 +868,7 @@ prodigal -i assembly.fasta -d genes.fna -a genes.faa
 
 inStrain has been installed for you in projappl.
 
-Check the [tutorial](https://instrain.readthedocs.io/en/latest/tutorial.html) and create an inStrain profile command using the scaffold file contig2bin.tsv file generated by DAS Tool.
+Check the [tutorial](https://instrain.readthedocs.io/en/latest/tutorial.html) and create an inStrain profile command using the scaffold file contig2bin.tsv file generated by DASTool.
 
 Modify the script below to include the correct BAM files for each recipient mapping, each donor mapping, and the DF16 assembly contigs. This can be done in an array script with 50 GB of memory, 5 h of time, and 6 CPUs.
 
@@ -872,3 +876,34 @@ Modify the script below to include the correct BAM files for each recipient mapp
 export PATH="/projappl/project_2022405/instrain-v1.12.0/bin:$PATH"
 inStrain profile mappingfile.bam DF16_contigs.fasta -o outputlocation.IS -p 6 -g genes.faa -s scaffoldtobin.stb --database_mode
 ```
+
+#### inStrain compare
+
+After the inStrain profiling part is done, you should have one folder per sample that was profiled. Next step is to compare the profiles of the donor and recipients with the inStrain compare command. `inStrain compare`takes as an input the output folders from the inStrain profile step. The output will be a folder with the comparison results.  
+Modify the script below to include the correct output folders from the inStrain profile, the correct `contig2bins.tsv`file and first only one genome from the HQ MAGs. Select a one that could be engrafting based on the original study.  
+
+Consult the `inStrain` manual for the different options we are using.  
+The script can be run interactively with 4h of time, 12 CPUs and 64G of memory.  
+
+```bash
+export PATH="/projappl/project_2022405/instrain-v1.12.0/bin:$PATH"
+
+inStrain compare \
+    -i PATH_TO/*_instrain \
+    -o OUTPUT_FOLDER \
+    -s PATH_TO/contig2bin.tsv \
+    --genome NAME_OF_THE_BIN \
+    --database_mode \
+    --breadth 0.25 \
+    -c 3 \
+    -f 0.05 \
+    -p $SLURM_CPUS_PER_TASK
+```
+
+After compare is done, inspect the output folder and open the figure in the `figures` folder.  
+
+Next run the same command with another genome of interest. Just specify another output folder so you won´t overwrite the previous results.  
+And finally run the command for all HG MAGs by removing the `--genome` option.  
+
+When all the compare commands are done, you can close the interactive session and open a new Rstudio session from Roihu web interface.  
+We will analyse the output using R. Open the R markdown file ()`src/popANI_tutorial.Rmd`) in the Rstudio script editor.  

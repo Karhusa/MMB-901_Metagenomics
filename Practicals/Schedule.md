@@ -37,7 +37,7 @@
     
 | Time | Description | Link |
 | --- | --- | -- |
-| 10-11 | Recap from Friday | XXX |
+| 10-11 | DASTool | [Instructions](README.md#dastool-or-comparison-of-binning-methods) |
 | 11-12 | DASTool | [Instructions](README.md#dastool-or-comparison-of-binning-methods) |
 | 12-13 | Lunch break | :plate_with_cutlery: |
 | 13-16 | MAG QC and taxonomy | [Instructions](README.md#mag-qc-and-taxonomy) |
@@ -46,6 +46,7 @@
     
 | Time | Description | Link |
 | --- | --- | -- |
+| 10-11 | Recap week 1 & 2 | 
 | 10-12 | Strain engraftment | [Instructions](README.md#Strain-engraftment-with-inStrain) |
 | 12-13 | Lunch break | :plate_with_cutlery: |
 | 13-16 | Strain engraftment continued | [Instructions](README.md#Strain-engraftment-with-inStrain)|

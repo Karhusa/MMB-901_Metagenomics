@@ -890,6 +890,12 @@ Use the wc -l command to check that you have the same number of lines in your yo
 wc -l 
 ```
 
+inStain also wants only one fasta file with all the HQ bins. Let's create that by concatenation
+
+```
+cat pahttoyourhqbins/*fa > HQ_bins.fa
+```
+
 ## inStrain profile
 Now we are ready with the mapping files, list of donor and recipient accessions and the list of MAGs whose engraftment we are interested in studying.
 

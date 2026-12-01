@@ -789,7 +789,7 @@ In this course, we won't filter any viral contigs to keep things simple enough.
 
 Now we can screen proviral sequences for anti-phage system genes using [DefenseFinder](https://github.com/mdmparis/defense-finder). 
 
-Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export `PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.
+Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.
 
 Check out the tool's documentation on GitHub and then run:
 

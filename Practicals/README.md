@@ -903,7 +903,20 @@ Modify the script below to include the correct BAM files for each recipient and 
 
 ```bash
 export PATH="/projappl/project_2022405/instrain-v1.12.0/bin:$PATH"
-inStrain profile mappingfile.bam DF16_contigs.fasta -o outputlocation.IS -p 6  -s scaffoldtobin.stb --database_mode
+
+SAMPLE_ACC=$(sed -n ${SLURM_ARRAY_TASK_ID}p accession_list.txt)
+
+inStrain profile ${SAMPLE_ACC}.sorted.bam \
+        PATH_TO/filtered_contigs.fasta \
+        -s PATH_TO/DF16_DASTool_contig2bin_HQBINS_only.tsv \
+        -o ${SAMPLE_ACC}_instrain \
+        --database_mode \
+        --min_scaffold_reads 1 \
+        --min_genome_coverage 0 \
+        -c 3 \
+        -f 0.05 \
+        -p $SLURM_CPUS_PER_TASK
+
 ```
 
 #### inStrain compare

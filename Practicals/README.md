@@ -804,11 +804,8 @@ You can run the following to check the `gene_name` column from the file:
 cut -f3 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv 
 ```
 
-
-These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome. Trace back the taxonomy of bins with hits now. 
-
-Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV)
-
+These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome. Trace back the taxonomy of bins with hits now.  
+Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV).  
 Print out the (unique) contig names with hits:
 
 ```bash
@@ -844,40 +841,38 @@ TF45
 
 Soft link (ln -s) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  Run this command inside your own ´08_RECIPIENTS´ directory.
 
-```
+```bash
 ln -s /scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data/*.fastq.gz .
 ```
 
 ### Mapping of recipient reads to donor assemblies
 
 We will use the donor assembly as the reference for mapping the recipient reads. We can use the same Bowtie index we created for the donor reads in the binning step, located in `/scratch/project_2022405/$USER/MMB-901_Metagenomics/04_MAPPING/`.  
-
 To map the recipient reads to the donor assembly, we will use a modified version of the mapping script we used for the donor reads. For this, you will need a file with all the recipient accessions, similar to the one we made for the donor.  
-
 Create the files and put them in the `08_RECIPIENTS` folder. Then modify the mapping script to read the recipient accessions and map them to the donor assembly.
 After that, you can submit the job(s) and wait for them to finish.
 
 ### inStrain
 
-#### inStrain  preparation
+#### inStrain preparation
 
 [inStrain](https://instrain.readthedocs.io/en/latest/index.html) is a tool that uses a reference set of genomes or our assemblies and Bowtie2 mapping results to identify unique strains in a sample. The previous mapping results of the recipients and donor DF16 against the donor assemblies will be used to identify possible identical strains in the participants.
 
 Move the DF16 mapping files (.bam and .bam.bai) to the 08_RECIPIENTS folder so we have both donor and recipient mapping files in one place.
 
-```
+```bash
 mv pathtoyourdonormapping/*bam* 08_RECIPIENTS/
 ```
 
 Create a list of all the recipient and donor files in your folder.
 
-```
+```bash
 ls *bam | cut -f1 -d'.' > accession_list.txt
 ```
 
 Use wc -l to confirm you get the same number of lines as your friend.
 
-```
+```bash
 wc -l accession_list.txt
 ```
 
@@ -885,21 +880,21 @@ Next, create a new scaffold file with only the HQ bins from the contig2bin.tsv f
 
 We will only use the HQ bins or MAGs because we are not interested in strain engraftment in low-quality bins.
 
-```
+```bash
 grep -Ff your_DF16_high_quality_bins.txt your_DF16_DASTool_DASTool_contig2bin.tsv > DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv
 ```
+
 Use the wc -l command to check that you have the same number of lines in your your_DF16_high_quality_bins.txt and DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv files.
 
-```
+```bash
 wc -l 
 ```
 
-## inStrain profile
-Now we are ready with the mapping files, list of donor and recipient accessions and the list of MAGs whose engraftment we are interested in studying.
+#### inStrain profile
 
-It is time to create the inStrain profiles.
-
-inStrain has been installed for you in projappl.
+Now we are ready with the mapping files, list of donor and recipient accessions and the list of MAGs whose engraftment we are interested in studying.  
+It is time to create the inStrain profiles.  
+inStrain has been installed for you in projappl.  
 
 Check the [tutorial](https://instrain.readthedocs.io/en/latest/tutorial.html) and create an inStrain profile command using the scaffold file contig2bin.tsv file you generated containing only the HQ bins.
 

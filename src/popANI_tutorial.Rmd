@@ -83,7 +83,7 @@ dr |>
 If the plot for all genomes does not really fit to the screen, you can print it directly into a PDF with `pdf()` or into a PNG with `png()`.
 
 ```{r save_plot}
-pdf("donor_vs_recipients_popANI.pdf", width = 15, height = 10)
+pdf("donor_vs_recipients_popANI.pdf", width = 20, height = 10)
 
 dr |>
   ggplot(aes(group, popANI_pct)) +

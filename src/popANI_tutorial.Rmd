@@ -80,6 +80,25 @@ dr |>
           panel.grid.major.x = element_blank())
 ```
 
+If the plot for all genomes does not really fit to the screen, you can print it directly into a PDF with `pdf()` or into a PNG with `png()`.
+
+```{r save_plot}
+pdf("donor_vs_recipients_popANI.pdf", width = 15, height = 10)
+
+dr |>
+  ggplot(aes(group, popANI_pct)) +
+    geom_boxplot(outlier.shape = NA) +
+    geom_jitter(aes(colour = timepoint), width = 0.35, height = 0, alpha = 0.7) +
+    scale_colour_viridis_d(name = NULL) +
+    facet_wrap(~ genome) +
+    labs(x = NULL, y = "popANI (%)") +
+    theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major.x = element_blank())
+
+graphics.off()
+```
+
 ## Notes
 
 This tutorial was developed with AI assistance (OpenCode | inkling-2-mini). Code has been reviewed, edited and tested by the course organizers.  

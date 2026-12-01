@@ -929,7 +929,7 @@ After the inStrain profiling part is done, you should have one folder per sample
 Modify the script below to include the correct output folders from the inStrain profile, the correct `contig2bins.tsv`file and first only one genome from the HQ MAGs. Select a one that could be engrafting based on the original study.  
 
 Consult the `inStrain` manual for the different options we are using.  
-The script can be run interactively with 4h of time, 12 CPUs and 64G of memory.  
+The script can be run interactively with 4h of time, 12 CPUs and 25G of memory.  
 
 ```bash
 export PATH="/projappl/project_2022405/instrain-v1.12.0/bin:$PATH"

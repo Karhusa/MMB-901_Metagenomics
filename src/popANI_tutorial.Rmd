@@ -67,9 +67,9 @@ Then the data has been cleaned up and wrangled, and is ready for visualising usi
 `facet_wrap(~ genome)` makes one panel per genome. With a single-genome e.g. `bin.261` file you get one panel.
 Replace the comparison file with the genome wide comparison for all genomes and the same code facets across all genomes.
 
-```{r plot, fig.width = 5, fig.height = 4.5}}
+```{r plot, fig.width = 5, fig.height = 4.5}
 dr |>
-  ggplot(aes(group, popANI * 100)) +
+  ggplot(aes(group, popANI_pct)) +
     geom_boxplot(outlier.shape = NA) +
     geom_jitter(aes(colour = timepoint), width = 0.35, height = 0, alpha = 0.7) +
     scale_colour_viridis_d(name = NULL) +
@@ -82,4 +82,4 @@ dr |>
 
 ## Notes
 
-The script has beeen developed using OpenCode with inkling-2-mini model. 
+This tutorial was developed with AI assistance (OpenCode | inkling-2-mini). Code has been reviewed, edited and tested by the course organizers.  

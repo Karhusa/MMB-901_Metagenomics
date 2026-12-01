@@ -842,7 +842,11 @@ TF29
 TF45
 ```
 
-Soft link (ln -s) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  
+Soft link (ln -s) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  Run this command inside your own ´08_RECIPIENTS´ directory.
+
+```
+ln -s /scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data/*.fastq.gz .
+```
 
 ### Mapping of recipient reads to donor assemblies
 

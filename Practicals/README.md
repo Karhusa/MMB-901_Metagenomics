@@ -746,7 +746,7 @@ Check the options you used with `checkv -h` and `checkv end_to_end -h`.
 
 Explore the output, especially the summary file quality._summary.tsv:
 
-* How many proviruses are predicted? Are those contigs that were flagged as proviruses by geNomad now also flagged as proviruses by CheckV? Any new proviruses compared to geNomad predictions?*
+* How many proviruses are predicted? Are those contigs that were flagged as proviruses by geNomad now also flagged as proviruses by CheckV? Any new proviruses compared to geNomad predictions?
 
 You can count proviral contigs from the `provirus.fna` created by CheckV:
 
@@ -754,7 +754,12 @@ You can count proviral contigs from the `provirus.fna` created by CheckV:
 grep -c "^>" path-to/proviruses.fna
 ```
 
-*We used the geNomad `.fna` output as input for CheckV. However, geNomad has already excised the identified proviral sequences from their host-derived flanking regions and renamed the contigs to include provirus coordinates (e.g. `contig_1480|provirus_18530_57545`). Since the host-derived regions have already been removed, CheckV may not recognize some sequences as proviruses. In other cases, it may recommend further trimming or identify additional proviruses that geNomad did not detect. CheckV produces a proviruses.fna file containing sequences trimmed according to its recommendations, with updated contig headers and coordinates (e.g. `NODE_1301_length_66349_cov_37.879129_1 3260-66349/66349`). For more accurate proviral length, gene count, viral gene and host gene estimates, this file should be used as input for a second CheckV run. Although CheckV may recommend further trimming, running it more than twice is generally not standard practice.
+We used the geNomad `.fna` output as input for CheckV. However, geNomad has already excised the identified proviral sequences from their host-derived flanking regions and renamed the contigs to include provirus coordinates. CheckV separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome. To ensure these prophage predictions are retained, we need yo concatenate the two FASTA files into a single file containing all viral sequences:
+
+```bash
+grep -c "^>" path-to/proviruses.fna
+cat path-to/CHECKV/viruses.fna path-to/CHECKV/proviruses.fna > path-to/CHECKV/all_viruses.fna
+```
 
 * Are most contigs of low, medium or high quality? See how the quality corresponds to completeness.
 
@@ -789,7 +794,7 @@ Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export 
 Check out the tool's documentation on GitHub and then run:
 
 ```bash
-defense-finder run -o 07_PHAGES/DEFENSE_FINDER path-to/CHECKV/proviruses.fna
+defense-finder run -o 07_PHAGES/DEFENSE_FINDER path-to/CHECKV/all_viruses.fna
 ```
 
 #### DefenseFinder output
@@ -804,8 +809,11 @@ You can run the following to check the `gene_name` column from the file:
 cut -f3 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv 
 ```
 
-These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome. Trace back the taxonomy of bins with hits now.  
-Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV).  
+
+These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome. Trace back the taxonomy of bins with hits now. 
+
+Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV)
+
 Print out the (unique) contig names with hits:
 
 ```bash
@@ -841,38 +849,40 @@ TF45
 
 Soft link (ln -s) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  Run this command inside your own ´08_RECIPIENTS´ directory.
 
-```bash
+```
 ln -s /scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data/*.fastq.gz .
 ```
 
 ### Mapping of recipient reads to donor assemblies
 
 We will use the donor assembly as the reference for mapping the recipient reads. We can use the same Bowtie index we created for the donor reads in the binning step, located in `/scratch/project_2022405/$USER/MMB-901_Metagenomics/04_MAPPING/`.  
+
 To map the recipient reads to the donor assembly, we will use a modified version of the mapping script we used for the donor reads. For this, you will need a file with all the recipient accessions, similar to the one we made for the donor.  
+
 Create the files and put them in the `08_RECIPIENTS` folder. Then modify the mapping script to read the recipient accessions and map them to the donor assembly.
 After that, you can submit the job(s) and wait for them to finish.
 
 ### inStrain
 
-#### inStrain preparation
+#### inStrain  preparation
 
 [inStrain](https://instrain.readthedocs.io/en/latest/index.html) is a tool that uses a reference set of genomes or our assemblies and Bowtie2 mapping results to identify unique strains in a sample. The previous mapping results of the recipients and donor DF16 against the donor assemblies will be used to identify possible identical strains in the participants.
 
 Move the DF16 mapping files (.bam and .bam.bai) to the 08_RECIPIENTS folder so we have both donor and recipient mapping files in one place.
 
-```bash
+```
 mv pathtoyourdonormapping/*bam* 08_RECIPIENTS/
 ```
 
 Create a list of all the recipient and donor files in your folder.
 
-```bash
+```
 ls *bam | cut -f1 -d'.' > accession_list.txt
 ```
 
 Use wc -l to confirm you get the same number of lines as your friend.
 
-```bash
+```
 wc -l accession_list.txt
 ```
 
@@ -880,21 +890,21 @@ Next, create a new scaffold file with only the HQ bins from the contig2bin.tsv f
 
 We will only use the HQ bins or MAGs because we are not interested in strain engraftment in low-quality bins.
 
-```bash
+```
 grep -Ff your_DF16_high_quality_bins.txt your_DF16_DASTool_DASTool_contig2bin.tsv > DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv
 ```
-
 Use the wc -l command to check that you have the same number of lines in your your_DF16_high_quality_bins.txt and DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv files.
 
-```bash
+```
 wc -l 
 ```
 
-#### inStrain profile
+## inStrain profile
+Now we are ready with the mapping files, list of donor and recipient accessions and the list of MAGs whose engraftment we are interested in studying.
 
-Now we are ready with the mapping files, list of donor and recipient accessions and the list of MAGs whose engraftment we are interested in studying.  
-It is time to create the inStrain profiles.  
-inStrain has been installed for you in projappl.  
+It is time to create the inStrain profiles.
+
+inStrain has been installed for you in projappl.
 
 Check the [tutorial](https://instrain.readthedocs.io/en/latest/tutorial.html) and create an inStrain profile command using the scaffold file contig2bin.tsv file you generated containing only the HQ bins.
 
@@ -947,4 +957,4 @@ Next run the same command with another genome of interest. Just specify another 
 And finally run the command for all HG MAGs by removing the `--genome` option.  
 
 When all the compare commands are done, you can close the interactive session and open a new Rstudio session from Roihu web interface.  
-We will analyse the output using R. Open the R markdown file (`src/popANI_tutorial.Rmd`) in the Rstudio script editor.  
+We will analyse the output using R. Open the R markdown file ()`src/popANI_tutorial.Rmd`) in the Rstudio script editor.  

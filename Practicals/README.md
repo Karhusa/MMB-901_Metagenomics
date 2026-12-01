@@ -842,7 +842,7 @@ TF29
 TF45
 ```
 
-Copy (cp) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  
+Soft link (ln -s) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  
 
 ### Mapping of recipient reads to donor assemblies
 

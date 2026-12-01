@@ -947,4 +947,4 @@ Next run the same command with another genome of interest. Just specify another 
 And finally run the command for all HG MAGs by removing the `--genome` option.  
 
 When all the compare commands are done, you can close the interactive session and open a new Rstudio session from Roihu web interface.  
-We will analyse the output using R. Open the R markdown file ()`src/popANI_tutorial.Rmd`) in the Rstudio script editor.  
+We will analyse the output using R. Open the R markdown file (`src/popANI_tutorial.Rmd`) in the Rstudio script editor.  

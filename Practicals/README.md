@@ -896,7 +896,7 @@ We will only use the HQ bins or MAGs because we are not interested in strain eng
 
 grep -wFf your_DF16_high_quality_bins.txt your_DF16_DASTool_DASTool_contig2bin.tsv > DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv
 awk '{print $2}'  DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv | sort -u > HQbins.txt
-grep -wFf HQbins.txt *summary* > HQbins_summary.txt
+grep -wFf HQbins.txt /scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16/*summary* > HQbins_summary.txt
 less -S HQbins_summary.txt
 ```
 

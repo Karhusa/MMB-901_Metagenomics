@@ -744,7 +744,7 @@ Check the options you used with `checkv -h` and `checkv end_to_end -h`.
 
 #### CheckV output
 
-Explore the output, especially the summary file quality._summary.tsv:
+Explore the output, especially the summary file `quality_summary.tsv`:
 
 * How many proviruses are predicted? Are those contigs that were flagged as proviruses by geNomad now also flagged as proviruses by CheckV? Any new proviruses compared to geNomad predictions?
 
@@ -810,7 +810,7 @@ cut -f3 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv
 ```
 
 
-These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome. Trace back the taxonomy of bins with hits now. 
+These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome (from GTDB-Tk we did before). 
 
 Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV)
 

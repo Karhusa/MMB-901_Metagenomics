@@ -889,7 +889,8 @@ wc -l accession_list.txt
 
 
 awk '{print $2}'  DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv | sort -u > HQbins.txt
-[parnanen@roihu-cpu-login3 DF16]$ grep -wFf HQbins.txt *summary* > HQbins_summary.txt
+DF16]$ grep -wFf HQbins.txt *summary* > HQbins_summary.txt
+less -S HQbins_summary.txt
 ```
 
 Next, create a new scaffold file with only the HQ bins from the contig2bin.tsv file created by DASTool.  

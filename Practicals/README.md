@@ -926,7 +926,7 @@ export PATH="/projappl/project_2022405/instrain-v1.12.0/bin:$PATH"
 
 SAMPLE_ACC=$(sed -n ${SLURM_ARRAY_TASK_ID}p accession_list.txt)
 
-inStrain profile ${SAMPLE_ACC}.sorted.bam \
+inStrain profile PATH_TO/${SAMPLE_ACC}.sorted.bam \
         PATH_TO/filtered_contigs.fasta \
         -s PATH_TO/DF16_DASTool_contig2bin_HQBINS_only.tsv \
         -o ${SAMPLE_ACC}_instrain \

@@ -882,23 +882,28 @@ ls *bam | cut -f1 -d'.' > accession_list.txt
 
 Use wc -l to confirm you get the same number of lines as your friend.
 
-You can also check that your HQ bins have completeness>90 and redundancy <5 by making a new summary file for the HQ bins and viewing it. The second-to-last column is completeness, and the last is redundancy.
-
 ```bash
 wc -l accession_list.txt
 
-
-awk '{print $2}'  DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv | sort -u > HQbins.txt
-grep -wFf HQbins.txt *summary* > HQbins_summary.txt
-less -S HQbins_summary.txt
 ```
+
+You can also check that your HQ bins have completeness>90 and redundancy <5 by making a new summary file for the HQ bins and viewing it. The second-to-last column is completeness, and the last is redundancy.
 
 Next, create a new scaffold file with only the HQ bins from the contig2bin.tsv file created by DASTool.  
 We will only use the HQ bins or MAGs because we are not interested in strain engraftment in low-quality bins.
 
 ```bash
+
 grep -wFf your_DF16_high_quality_bins.txt your_DF16_DASTool_DASTool_contig2bin.tsv > DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv
+awk '{print $2}'  DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv | sort -u > HQbins.txt
+grep -wFf HQbins.txt *summary* > HQbins_summary.txt
+less -S HQbins_summary.txt
 ```
+
+
+
+
+
 
 Use the wc -l command to check that you have the same number of lines in your your_DF16_high_quality_bins.txt and DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv files.
 

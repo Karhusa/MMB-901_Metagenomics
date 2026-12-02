@@ -801,13 +801,15 @@ defense-finder run -o 07_PHAGES/DEFENSE_FINDER path-to/CHECKV/all_viruses.fna
 
 Explore the `proviruses_defense_finder_genes.tsv` file.
 
-* What type of anti-phage system genes did you find? You can look for their definitions in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/).
+* What type of anti-phage system genes did you find? 
 
 You can run the following to check the `gene_name` column from the file:
 
 ```bash
 cut -f3 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv 
 ```
+
+You can look for the descriptions of these genes in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/). Find *List of defense systems* on the website to look up a specific system.
 
 
 These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome (from GTDB-Tk we did before). 

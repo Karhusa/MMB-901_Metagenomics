@@ -897,7 +897,7 @@ Next, create a new scaffold file with only the HQ bins from the contig2bin.tsv f
 We will only use the HQ bins or MAGs because we are not interested in strain engraftment in low-quality bins.
 
 ```bash
-grep -Ff your_DF16_high_quality_bins.txt your_DF16_DASTool_DASTool_contig2bin.tsv > DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv
+grep -wFf your_DF16_high_quality_bins.txt your_DF16_DASTool_DASTool_contig2bin.tsv > DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv
 ```
 
 Use the wc -l command to check that you have the same number of lines in your your_DF16_high_quality_bins.txt and DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv files.

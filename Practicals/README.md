@@ -257,9 +257,10 @@ The version of metaphlan we'll use is 4.2.4 and it is installed on Roihu under t
 
 Hint for the assay job: create a text file that lists the accession numbers as shown below, and include it in the Slurm job. Then the metaphlan script can call the $SAMPLE_ACC variable.
 
-```
+```bash
 SAMPLE_ACC=$(sed -n ${SLURM_ARRAY_TASK_ID}p 01_DATA/DF16_accessions.txt)
 ```
+
 Make sure the files names, folders, options and project number are correct and save the script as `src/metaphlan.sh`.  
 
 And when you have a basic understanding what we are about to do, submit the job(s).  
@@ -323,15 +324,14 @@ exit
 ```
 
 And have a look at the output folder and inspect the results. QUAST manual will help you with the different output files.  
-
-
 We will filter the assemblies using seqkit. This only takes a few seconds to run and little memory.
 
-```
+```bash
 module load bio-apps/v202603
 module load seqkit/2.13.0
 seqkit seq -m 1000 contigs.fasta > filtered_contigs.fasta
 ```
+
 ## Genome-resolved metagenomics
 
 Instead of manual binning, we will use automatic binning software to reconstruct some of the original genomes (metagenome-assembled genomes, MAGs) in our donor samples.  
@@ -495,9 +495,8 @@ awk 'NR>1 {print $1"\tSemiBin2_"$2}' 05_BINNING/SemiBin2/contig_bins.tsv > 05_BI
 ## DASTool
 
 [DASTool](https://github.com/cmks/DAS_Tool) is an automated method that integrates the results of binning algorithms to calculate an optimized, non-redundant set of bins.
-Familiarize yourself with the GitHub pages of DASTool and prepare a bash script to modify the input using the Fasta_to_Contigs2Bin.sh helper script. 
-
-For the SemiBin2 contigs, you will need to gunzip them first. Use the code below to uncompress the Semibin files and run the DASTool script Fasta_toContig2Bin.sh. 
+Familiarize yourself with the GitHub pages of DASTool and prepare a bash script to modify the input using the Fasta_to_Contigs2Bin.sh helper script.  
+For the SemiBin2 contigs, you will need to gunzip them first. Use the code below to uncompress the Semibin files and run the DASTool script Fasta_toContig2Bin.sh.  
 Remember to use uncompressed Semibin files as input for your Fasta_to_Contigs2Bin.sh helper script.
 
 ```bash
@@ -519,9 +518,9 @@ Fasta_to_Contig2Bin.sh \
     -e fa \
     > "/pathtoyourmetabat/MetaBAT2_contigs2bin.tsv"
 ```
- Use the interactive node with 5GB memory, 8 CPUs, and 1 h time.
-Direct the output to a new directory /scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16.
 
+Use the interactive node with 5GB memory, 8 CPUs, and 1 h time.
+Direct the output to a new directory /scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16.
 
 Once the files are prepared, we will run DASTool with the options ´--write_bin_evals´ to write evaluations of input bin sets and ´--write_bins´ to export bins as fasta files. Use the same interactive session to run DASTool.
 
@@ -603,7 +602,7 @@ Check from the publication [Camargo, A.P., Roux, S., Schulz, F. et al. Identific
 
 Good documentation also [here](https://portal.nersc.gov/genomad/pipeline.html)
 
-We will run geNomad on the high-quality bins to identify putative proviral sequences. Since geNomad generates a separate output directory for each input FASTA file, we will first concatenate all bin FASTA files into a single file to obtain a unified output. 
+We will run geNomad on the high-quality bins to identify putative proviral sequences. Since geNomad generates a separate output directory for each input FASTA file, we will first concatenate all bin FASTA files into a single file to obtain a unified output.  
 __To preserve information about the original bin assignments__, we will add a bin-specific prefix to each contig header before combining the files. (This can be run in the login node.)
 
 ```bash
@@ -628,7 +627,7 @@ Note that geNomad is not available in Roihu modules so we have installed the sof
 export PATH="/projappl/project_2022405/genomad-1.13.0/bin:$PATH"
 ```
 
-geNomad creates a lot intermediate files, so we need 100G [flash storage](https://docs.csc.fi/supercomputing/disk/#temporary-local-disk-areas) and a cleanup step in the command. 
+geNomad creates a lot intermediate files, so we need 100G [flash storage](https://docs.csc.fi/supercomputing/disk/#temporary-local-disk-areas) and a cleanup step in the command.  
 geNomad searches a big database of protein profiles which takes up a lot of memory. We can split the search into chunks using the `--splits` parameter to prevent the execution form failing due to insufficient memory.
 
 ```bash
@@ -673,7 +672,6 @@ Explore the output. Have a look at the log files first:
 
 * What steps did geNomad run?
 
-
 Find summary table, where viral contigs are listed. You can look at output with:
 
 ```bash
@@ -683,7 +681,6 @@ less -S file.tsv  #-S disables line wrapping
 Press `q` to quit
 
 OR with `nano`.
-
 
 * How many viral contigs were identified in the high-quality MAGs?
   
@@ -701,7 +698,6 @@ grep -c "Provirus" file.tsv
 
 * What viral taxa were predicted?
 * What length do viral contigs have?
-
 
 ### Quality control with CheckV
 
@@ -756,7 +752,7 @@ You can count proviral contigs from the `provirus.fna` created by CheckV:
 grep -c "^>" path-to/proviruses.fna
 ```
 
-We used the geNomad `.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences and trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome. 
+We used the geNomad `.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences and trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome.  
 
 __To ensure all the prophage predictions are retained__, we need to concatenate the two FASTA files into a single file containing all viral sequences:
 
@@ -780,7 +776,6 @@ END {
 * Are there any 100% complete viral genomes listed?
 * Any warnings?
 
-
 In a real project, __CheckV output is typically used for filtering__ some predictions out. Generally, high- (>90% completeness) and medium-confidence (50-90% completeness) estimates are quite accurate. Common thresholds for metagenomic viral contigs include:
 
 * at least 1 virus gene identified by CheckV;
@@ -795,7 +790,7 @@ Now we can screen proviral sequences for anti-phage system genes using [DefenseF
 Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.  
 Check out the tool's documentation on GitHub and then run the following command:
 
-(You might run into an `ERROR:` *Uncomplete defense-finder models, we found only . Cas and defense-finder models are required*. 
+(You might run into an `ERROR:` _Uncomplete defense-finder models, we found only . Cas and defense-finder models are required_.  
 Incase this happens, just run `defense-finder update` and try again.
 
 ```bash

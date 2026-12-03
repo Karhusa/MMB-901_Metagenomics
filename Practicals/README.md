@@ -614,13 +614,13 @@ We will run geNomad on the high-quality bins to identify putative proviral seque
 for fasta in /path-to-high-quality-bins/*.fa; do
   bin=$(basename "$fasta" .fa)
   sed "s/^>/>${bin}__/" "$fasta"
-done > 07_PHAGES/all_hq_bins.fna
+done > 07_PHAGES/hq_bins.fna
 ```
 
 We now have a single FASTA file as input for geNomad, while retaining the original bin assignment information in the contig headers. You can check the names of the first 10 contigs using:
 
 ```bash
-grep '^>' 07_PHAGES/all_hq_bins.fna | head -10
+grep '^>' 07_PHAGES/hq_bins.fna | head -10
 
 ```
 
@@ -754,7 +754,7 @@ You can count proviral contigs from the `provirus.fna` created by CheckV:
 grep -c "^>" path-to/proviruses.fna
 ```
 
-We used the geNomad `.fna` output as input for CheckV. However, geNomad has already excised the identified proviral sequences from their host-derived flanking regions and renamed the contigs to include provirus coordinates. CheckV separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome. To ensure these prophage predictions are retained, we need yo concatenate the two FASTA files into a single file containing all viral sequences:
+We used the geNomad `.fna` output as input for CheckV. However, geNomad has already excised the identified proviral sequences from their host-derived flanking regions and renamed the contigs to include provirus coordinates. CheckV separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome. To ensure these prophage predictions are retained, we need to concatenate the two FASTA files into a single file containing all viral sequences:
 
 ```bash
 grep -c "^>" path-to/proviruses.fna

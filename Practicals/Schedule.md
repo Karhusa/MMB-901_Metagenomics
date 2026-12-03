@@ -46,7 +46,7 @@
     
 | Time | Description | Link |
 | --- | --- | -- |
-| 10-11 | Recap week 1 & 2 | 
+| 10-11 | Recap week 1 & 2 | [Slides](../lectures/Week1&2_recap_2026.pdf) |
 | 11-12 | Strain engraftment | [Instructions](README.md#Strain-engraftment-with-inStrain) |
 | 12-13 | Lunch break | :plate_with_cutlery: |
 | 13-16 | Strain engraftment continued | [Instructions](README.md#Strain-engraftment-with-inStrain)|

@@ -545,21 +545,16 @@ DAS_Tool \
     --threads "$SLURM_CPUS_PER_TASK"
 ```
 
-After DASTool has run open the  DF16_DASTool_DASTool_summary.tsv on your computer to view the results. Then create a list of all high-quality MAGs (HQ bins) with SCG_completeness 90 or more and SCG_redundancy 5 or less in a file named DF16_high_quality_bins.txt.
-
-Check how many bins you had and how many of them were high quality before proceeding.
-
-Then write a script to move the high-quality bins to a new directory, HQ_BINS, using DF16_high_quality_bins.txt to select the correct bins to move.
+After DASTool has run open the  DF16_DASTool_DASTool_summary.tsv on your computer to view the results. Then create a list of all high-quality MAGs (HQ bins) with SCG_completeness 90 or more and SCG_redundancy 5 or less in a file named DF16_high_quality_bins.txt.  
+Check how many bins you had and how many of them were high quality before proceeding.  
+Then write a script to move the high-quality bins to a new directory, HQ_BINS, using DF16_high_quality_bins.txt to select the correct bins to move.  
 
 ## MAG taxonomy
 
-When the binning and quality assessment are done, we need to give a taxonomic annotation to each bin.
-
+When the binning and quality assessment are done, we need to give a taxonomic annotation to each bin.  
 We will use [GTDB-Tk](https://github.com/ecogenomics/gtdbtk) for the taxonomic annotation.  
-
-The MAG taxonomic annotation can be run either interactively or as a batch job.
-
-Below you can find the scripts. Resources for the batch/interactive jobs are as follows:
+The MAG taxonomic annotation can be run either interactively or as a batch job.  
+Below you can find the scripts. Resources for the batch/interactive jobs are as follows:  
 
 __GTDB-Tk:__
 
@@ -601,10 +596,10 @@ mkdir 07_PHAGES
 
 ### Viral contig identification with geNomad
 
-There are many different tools for predicting viral contigs from metagenomes. In this course, we will use [geNomad](https://github.com/apcamargo/genomad), which can identify viral and proviral sequences, and is a commonly used tool in viral metagenomics. 
+There are many different tools for predicting viral contigs from metagenomes. In this course, we will use [geNomad](https://github.com/apcamargo/genomad), which can identify viral and proviral sequences, and is a commonly used tool in viral metagenomics.  
 
 __How does geNomad identify viral sequences?__
-Check from the publication [Camargo, A.P., Roux, S., Schulz, F. et al. Identification of mobile genetic elements with geNomad. Nat Biotechnol 42, 1303–1312 (2024)](https://www.nature.com/articles/s41587-023-01953-y) 
+Check from the publication [Camargo, A.P., Roux, S., Schulz, F. et al. Identification of mobile genetic elements with geNomad. Nat Biotechnol 42, 1303–1312 (2024)](https://www.nature.com/articles/s41587-023-01953-y)  
 
 Good documentation also [here](https://portal.nersc.gov/genomad/pipeline.html)
 
@@ -701,15 +696,13 @@ Find summary table, where viral contigs are listed:
 
 ### Quality control with CheckV
 
-We will assess the quality and completeness of viral contigs identified by geNomad with [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). 
+We will assess the quality and completeness of viral contigs identified by geNomad with [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/).  
 
-* How does CheckV predict the quality? 
-Check from the publication [Nayfach, S., Camargo, A.P., Schulz, F. et al. CheckV assesses the quality and completeness of metagenome-assembled viral genomes. Nat Biotechnol 39, 578–585 (2021)](https://www.nature.com/articles/s41587-020-00774-7)
+* How does CheckV predict the quality?  
 
-Note that CheckV needs its database, which is already downloaded to `/scratch/project_2022405/DATABASES/`
-
-Run CheckV interactively or using a batch script following the script below.
-
+Check from the publication [Nayfach, S., Camargo, A.P., Schulz, F. et al. CheckV assesses the quality and completeness of metagenome-assembled viral genomes. Nat Biotechnol 39, 578–585 (2021)](https://www.nature.com/articles/s41587-020-00774-7)  
+Note that CheckV needs its database, which is already downloaded to `/scratch/project_2022405/DATABASES/`  
+Run CheckV interactively or using a batch script following the script below.  
 You need: 8G memory and 8 CPU. Running CheckV will only take a few minutes.
 
 ```bash
@@ -787,10 +780,8 @@ In this course, we won't filter any viral contigs to keep things simple enough.
 
 ### DefenseFinder
 
-Now we can screen proviral sequences for anti-phage system genes using [DefenseFinder](https://github.com/mdmparis/defense-finder). 
-
-Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.
-
+Now we can screen proviral sequences for anti-phage system genes using [DefenseFinder](https://github.com/mdmparis/defense-finder).  
+Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.  
 Check out the tool's documentation on GitHub and then run:
 
 ```bash
@@ -801,7 +792,7 @@ defense-finder run -o 07_PHAGES/DEFENSE_FINDER path-to/CHECKV/all_viruses.fna
 
 Explore the `proviruses_defense_finder_genes.tsv` file.
 
-* What type of anti-phage system genes did you find? 
+* What type of anti-phage system genes did you find?  
 
 You can run the following to check the `gene_name` column from the file:
 
@@ -809,13 +800,9 @@ You can run the following to check the `gene_name` column from the file:
 cut -f3 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv 
 ```
 
-You can look for the descriptions of these genes in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/). Find *List of defense systems* on the website to look up a specific system.
-
-
-These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome (from GTDB-Tk we did before). 
-
-Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV)
-
+You can look for the descriptions of these genes in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/). Find _List of defense systems_ on the website to look up a specific system.  
+These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome (from GTDB-Tk we did before).  
+Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV).  
 Print out the (unique) contig names with hits:
 
 ```bash
@@ -886,7 +873,6 @@ Use wc -l to confirm you get the same number of lines as your friend.
 
 ```bash
 wc -l accession_list.txt
-
 ```
 
 You can also check that your HQ bins have completeness>90 and redundancy <5 by making a new summary file for the HQ bins and viewing it. The second-to-last column is completeness, and the last is redundancy.
@@ -901,11 +887,6 @@ awk '{print $2}'  DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv | sort -u > HQ
 grep -wFf HQbins.txt /scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16/*summary* > HQbins_summary.txt
 less -S HQbins_summary.txt
 ```
-
-
-
-
-
 
 Use the wc -l command to check that you have the same number of lines in your your_DF16_high_quality_bins.txt and DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv files.
 

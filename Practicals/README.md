@@ -582,11 +582,11 @@ gtdbtk classify_wf \
 
 ## Viral metagenomics
 
-Prophages replicate with their host, so if a donor strain engrafts, its prophage genes arrive in the recipient gut with it. Some phage-encoded genes benefit the host bacterium, and in doing so the prophage itself. Anti-phage immunity genes are a clear case: carried within a prophage, they shield the host from other phages, and therefore the prophage from rivals.
+Prophages replicate along with the host genome, so if a donor strain engrafts, genes encoded by the prophage also arrive in the recipient gut. Some phage-encoded genes can benefit the host bacterium, and in doing so the prophage itself. Anti-phage immunity genes are a clear case: carried within a prophage, they shield the host from other phages, and therefore the prophage from rivals.
 
 __Research question:__ which donor prophages carry putative anti-phage system genes, and can we find them in the engrafting bacterial strains?
 
-In this exercise you will predict prophages in donor MAGs, annotate their genes, and shortlist candidates. Keep in mind that annotation is incomplete, so absence means little, and that presence is a hypothesis about host fitness rather than evidence.
+In this exercise you will predict prophages in donor MAGs, annotate their genes, and shortlist candidates. Keep in mind that annotations are predictions, so absence means little, and that presence is a hypothesis about host fitness rather than evidence.
 
 Make a directory for all virus analyses in your own directory:
 
@@ -603,7 +603,8 @@ Check from the publication [Camargo, A.P., Roux, S., Schulz, F. et al. Identific
 
 Good documentation also [here](https://portal.nersc.gov/genomad/pipeline.html)
 
-We will run geNomad on the high-quality bins to identify putative proviral sequences. Since geNomad generates a separate output directory for each input FASTA file, we will first concatenate all bin FASTA files into a single file to obtain a unified output. To preserve information about the original bin assignments, we will add a bin-specific prefix to each contig header before combining the files. (This can be run in the login node.)
+We will run geNomad on the high-quality bins to identify putative proviral sequences. Since geNomad generates a separate output directory for each input FASTA file, we will first concatenate all bin FASTA files into a single file to obtain a unified output. 
+__To preserve information about the original bin assignments__, we will add a bin-specific prefix to each contig header before combining the files. (This can be run in the login node.)
 
 ```bash
 for fasta in /path-to-high-quality-bins/*.fa; do
@@ -627,7 +628,8 @@ Note that geNomad is not available in Roihu modules so we have installed the sof
 export PATH="/projappl/project_2022405/genomad-1.13.0/bin:$PATH"
 ```
 
-geNomad creates a lot intermediate files, so we need 100G [flash storage](https://docs.csc.fi/supercomputing/disk/#temporary-local-disk-areas) and a cleanup step in the command. geNomad searches a big database of protein profiles which takes up a lot of memory. We can split the search into chunks using the `--splits` parameter to prevent the execution form failing due to insufficient memory.
+geNomad creates a lot intermediate files, so we need 100G [flash storage](https://docs.csc.fi/supercomputing/disk/#temporary-local-disk-areas) and a cleanup step in the command. 
+geNomad searches a big database of protein profiles which takes up a lot of memory. We can split the search into chunks using the `--splits` parameter to prevent the execution form failing due to insufficient memory.
 
 ```bash
 #!/bin/bash
@@ -670,9 +672,9 @@ Check the used options (and others) by `genomad -h` and `genomad end-to-end -h`.
 Explore the output. Have a look at the log files first:
 
 * What steps did geNomad run?
-* How many viral contigs were identified in the high-quality MAGs? What about plasmids?
 
-You can look at output with:
+
+Find summary table, where viral contigs are listed. You can look at output with:
 
 ```bash
 less -S file.tsv  #-S disables line wrapping
@@ -682,17 +684,24 @@ Press `q` to quit
 
 OR with `nano`.
 
-Count predictions in *virus_summary.tsv output:
+
+* How many viral contigs were identified in the high-quality MAGs?
+  
+Count all predictions in `*virus_summary.tsv` output:
 
 ```bash
 tail -n +2 file.tsv | wc -l
 ```
 
-Find summary table, where viral contigs are listed:
+Count proviruses detected:
+
+```bash
+grep -c "Provirus" file.tsv
+```
 
 * What viral taxa were predicted?
 * What length do viral contigs have?
-* Are there proviruses predicted?
+
 
 ### Quality control with CheckV
 
@@ -739,7 +748,7 @@ Check the options you used with `checkv -h` and `checkv end_to_end -h`.
 
 Explore the output, especially the summary file `quality_summary.tsv`:
 
-* How many proviruses are predicted? Are those contigs that were flagged as proviruses by geNomad now also flagged as proviruses by CheckV? Any new proviruses compared to geNomad predictions?
+* How many proviruses are predicted by CheckV? Compare those results with the geNomad predictions. Any new proviruses compared to geNomad predictions?
 
 You can count proviral contigs from the `provirus.fna` created by CheckV:
 
@@ -747,10 +756,11 @@ You can count proviral contigs from the `provirus.fna` created by CheckV:
 grep -c "^>" path-to/proviruses.fna
 ```
 
-We used the geNomad `.fna` output as input for CheckV. However, geNomad has already excised the identified proviral sequences from their host-derived flanking regions and renamed the contigs to include provirus coordinates. CheckV separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome. To ensure these prophage predictions are retained, we need to concatenate the two FASTA files into a single file containing all viral sequences:
+We used the geNomad `.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences and trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome. 
+
+__To ensure all the prophage predictions are retained__, we need to concatenate the two FASTA files into a single file containing all viral sequences:
 
 ```bash
-grep -c "^>" path-to/proviruses.fna
 cat path-to/CHECKV/viruses.fna path-to/CHECKV/proviruses.fna > path-to/CHECKV/all_viruses.fna
 ```
 
@@ -770,6 +780,7 @@ END {
 * Are there any 100% complete viral genomes listed?
 * Any warnings?
 
+
 In a real project, __CheckV output is typically used for filtering__ some predictions out. Generally, high- (>90% completeness) and medium-confidence (50-90% completeness) estimates are quite accurate. Common thresholds for metagenomic viral contigs include:
 
 * at least 1 virus gene identified by CheckV;
@@ -782,7 +793,10 @@ In this course, we won't filter any viral contigs to keep things simple enough.
 
 Now we can screen proviral sequences for anti-phage system genes using [DefenseFinder](https://github.com/mdmparis/defense-finder).  
 Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.  
-Check out the tool's documentation on GitHub and then run:
+Check out the tool's documentation on GitHub and then run the following command:
+
+(You might run into an `ERROR:` *Uncomplete defense-finder models, we found only . Cas and defense-finder models are required*. 
+Incase this happens, just run `defense-finder update` and try again.
 
 ```bash
 defense-finder run -o 07_PHAGES/DEFENSE_FINDER path-to/CHECKV/all_viruses.fna
@@ -790,14 +804,14 @@ defense-finder run -o 07_PHAGES/DEFENSE_FINDER path-to/CHECKV/all_viruses.fna
 
 #### DefenseFinder output
 
-Explore the `proviruses_defense_finder_genes.tsv` file.
+Explore the `all_viruses_defense_finder_genes.tsv` file.
 
 * What type of anti-phage system genes did you find?  
 
 You can run the following to check the `gene_name` column from the file:
 
 ```bash
-cut -f3 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv 
+cut -f3 07_PHAGES/DEFENSE_FINDER/all_viruses_defense_finder_genes.tsv 
 ```
 
 You can look for the descriptions of these genes in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/). Find _List of defense systems_ on the website to look up a specific system.  
@@ -806,7 +820,7 @@ Keep in mind that the tools we used have modified the contig names in some steps
 Print out the (unique) contig names with hits:
 
 ```bash
-tail -n +2 07_PHAGES/DEFENSE_FINDER/proviruses_defense_finder_genes.tsv | cut -f1 | sort -u
+tail -n +2 07_PHAGES/DEFENSE_FINDER/all_viruses_defense_finder_genes.tsv | cut -f1 | sort -u
 ```
 
 Trace back their taxonomy from the GTDB-Tk output.
